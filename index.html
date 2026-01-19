@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSpark - Cybersecurity Awareness Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h1 class="pulse" data-text="CyberSpark">Cyber<span>Spark</span></h1>
+                </div>
+                <div class="nav-links">
+                    <button class="nav-btn active" data-section="home">Home</button>
+                    <button class="nav-btn" data-section="user-dashboard">User Dashboard</button>
+                    <button class="nav-btn" data-section="ip-tracker">IP Tracker</button>
+                    <button class="nav-btn" data-section="fingerprinting">Fingerprinting</button>
+                    <button class="nav-btn" data-section="permissions">Permissions</button>
+                    <button class="nav-btn" data-section="media">Media Lab</button>
+                    <button class="nav-btn" data-section="links">Link Safety</button>
+                </div>
+                <div class="admin-corner">
+                    <button class="admin-access-btn" id="admin-panel-toggle">Admin Panel</button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Landing Page with Privacy Notice -->
+            <section id="home" class="active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1>Cyber<span>Spark</span></h1>
+                        <p class="subtitle">Cybersecurity Awareness & Digital Forensics Platform</p>
+                        <div class="privacy-notice">
+                            <h3>Privacy Notice</h3>
+                            <p>This tool is designed for educational and research purposes only. No personal data will
+                                be collected, stored, or transmitted without your explicit consent. All data processing
+                                happens locally in your browser.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Dashboard -->
+            <section id="user-dashboard" class="module-section">
+                <div class="module-header">
+                    <h2>User Dashboard</h2>
+                    <p>Track your cybersecurity awareness progress</p>
+                </div>
+                <div class="module-content">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>Welcome, Learner!</h3>
+                            <p>Complete modules to increase your cyber-risk awareness score.</p>
+                        </div>
+                        <div class="dashboard-card stats-card">
+                            <h4>Progress Tracker</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                                </div>
+                                <p id="progress-text">0% Complete</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-card score-card">
+                            <h4>Cyber-Risk Awareness Score</h4>
+                            <div class="score-display">
+                                <span id="awareness-score">0</span>/100
+                            </div>
+                            <p>Improve by completing modules</p>
+                        </div>
+                    </div>
+                    <div class="quick-access">
+                        <h4>Quick Access to Modules</h4>
+                        <div class="quick-links">
+                            <a href="#" class="quick-link" data-target="ip-tracker">IP Tracker</a>
+                            <a href="#" class="quick-link" data-target="fingerprinting">Fingerprinting</a>
+                            <a href="#" class="quick-link" data-target="permissions">Permissions</a>
+                            <a href="#" class="quick-link" data-target="media">Media Lab</a>
+                            <a href="#" class="quick-link" data-target="links">Link Safety</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IP & Network Awareness Module -->
+            <section id="ip-tracker" class="module-section">
+                <div class="module-header">
+                    <h2>IP & Network Awareness</h2>
+                    <p>Learn how your IP address reveals information about you</p>
+                </div>
+                <div class="module-content">
+                    <div class="ip-info-container">
+                        <div class="ip-display">
+                            <h3>Your IP Information</h3>
+                            <div id="ip-results" class="results">
+                                <p>Click the button below to view your IP details after consent</p>
+                            </div>
+                            <button id="get-ip-btn" class="secondary-btn" disabled>Get IP Details</button>
+                        </div>
+                        <div class="network-diagram">
+                            <h3>How IP Tracking Works</h3>
+                            <div class="diagram-container">
+                                <lottie-player src="https://assets4.lottiefiles.com/packages/lf20_khzniaya.json"
+                                    background="transparent" speed="1" style="width: 300px; height: 300px;" loop
+                                    autoplay></lottie-player>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Device & Browser Fingerprinting Module -->
+            <section id="fingerprinting" class="module-section">
+                <div class="module-header">
+                    <h2>Device & Browser Fingerprinting</h2>
+                    <p>See what information websites can gather about you</p>
+                </div>
+                <div class="module-content">
+                    <div class="fingerprint-container">
+                        <div class="fingerprint-info">
+                            <h3>Your Browser Fingerprint</h3>
+                            <div id="fingerprint-results" class="results">
+                                <p>Click the button below to analyze your browser fingerprint</p>
+                            </div>
+                            <button id="get-fingerprint-btn" class="secondary-btn">Analyze Fingerprint</button>
+                        </div>
+                        <div class="fingerprint-explanation">
+                            <h3>What is Browser Fingerprinting?</h3>
+                            <p>Websites can collect various pieces of information about your device, browser, and
+                                settings to create a unique "fingerprint" that can identify you across different sites.
+                            </p>
+                            <ul>
+                                <li>Browser type and version</li>
+                                <li>Operating system</li>
+                                <li>Screen resolution</li>
+                                <li>Installed fonts</li>
+                                <li>Timezone and language</li>
+                                <li>Plugin information</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Permission Abuse Simulator -->
+            <section id="permissions" class="module-section">
+                <div class="module-header">
+                    <h2>Permission Abuse Simulator</h2>
+                    <p>Understand how malicious apps trick users</p>
+                </div>
+                <div class="module-content">
+                    <div class="permission-simulator">
+                        <div class="app-permission-prompt">
+                            <h3>Fake App Permission Request</h3>
+                            <div class="permission-card">
+                                <div class="app-header">
+                                    <div class="app-icon">📱</div>
+                                    <div class="app-info">
+                                        <h4>Social Media App</h4>
+                                        <p>Requests access to your data</p>
+                                    </div>
+                                </div>
+                                <div class="permission-list">
+                                    <div class="permission-item">
+                                        <span>Access your location</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="location-perm" class="perm-checkbox">
+                                            <label for="location-perm" class="toggle-label"></label>
+                                        </div>
+                                    </div>
+                                    <div class="permission-item">
+                                        <span>Access your contacts</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="contacts-perm" class="perm-checkbox">
+                                            <label for="contacts-perm" class="toggle-label"></label>
+                                        </div>
+                                    </div>
+                                    <div class="permission-item">
+                                        <span>Access your camera</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="camera-perm" class="perm-checkbox">
+                                            <label for="camera-perm" class="toggle-label"></label>
+                                        </div>
+                                    </div>
+                                    <div class="permission-item">
+                                        <span>Access your microphone</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="mic-perm" class="perm-checkbox">
+                                            <label for="mic-perm" class="toggle-label"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="grant-permissions" class="danger-btn">Grant All Permissions</button>
+                            </div>
+                        </div>
+                        <div class="permission-education">
+                            <h3>How Permissions Can Be Abused</h3>
+                            <p>Malicious apps often request unnecessary permissions by:</p>
+                            <ul>
+                                <li>Using confusing language</li>
+                                <li>Presenting multiple requests at once</li>
+                                <li>Claiming permissions are "required"</li>
+                                <li>Downplaying the risks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Media Awareness Lab -->
+            <section id="media" class="module-section">
+                <div class="module-header">
+                    <h2>Media Awareness Lab</h2>
+                    <p>Discover metadata risks in your files</p>
+                </div>
+                <div class="module-content">
+                    <div class="media-lab-container">
+                        <div class="file-upload-section">
+                            <h3>Upload File for Metadata Analysis</h3>
+                            <div class="upload-area" id="upload-area">
+                                <p>Drag & drop files here or click to browse</p>
+                                <input type="file" id="file-upload" accept=".jpg,.jpeg,.png,.pdf"
+                                    style="display: none;">
+                                <button class="secondary-btn" id="browse-btn">Browse Files</button>
+                            </div>
+                            <div id="file-info" class="file-info"></div>
+                            <div id="metadata-results" class="metadata-results"></div>
+                        </div>
+                        <div class="metadata-education">
+                            <h3>Understanding Metadata</h3>
+                            <p>Metadata is data about data. Common metadata in media files includes:</p>
+                            <ul>
+                                <li>Creation date and time</li>
+                                <li>Camera/Device information</li>
+                                <li>Location data (GPS coordinates)</li>
+                                <li>Software used to create the file</li>
+                                <li>Author information</li>
+                            </ul>
+                            <p>Be cautious when sharing files with sensitive metadata.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Link Safety Analyzer -->
+            <section id="links" class="module-section">
+                <div class="module-header">
+                    <h2>Link Safety Analyzer</h2>
+                    <p>Check URLs for potential phishing risks</p>
+                </div>
+                <div class="module-content">
+                    <div class="link-analyzer-container">
+                        <div class="url-input-section">
+                            <h3>Enter URL to Analyze</h3>
+                            <div class="url-input-group">
+                                <input type="url" id="url-input" placeholder="https://example.com">
+                                <button id="analyze-link-btn" class="secondary-btn">Analyze Link</button>
+                            </div>
+                            <div id="link-results" class="link-results"></div>
+                        </div>
+                        <div class="phishing-education">
+                            <h3>Phishing Techniques</h3>
+                            <p>Common phishing tactics include:</p>
+                            <ul>
+                                <li>Urgent language ("Act now!")</li>
+                                <li>Fake login pages</li>
+                                <li>Mismatched URLs</li>
+                                <li>Threatening messages</li>
+                                <li>Too good to be true offers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dual-Role Authentication Section -->
+            <section id="auth-section" class="module-section">
+                <div class="module-header">
+                    <h2>Authentication</h2>
+                    <p>Access your dashboard</p>
+                </div>
+                <div class="module-content auth-wrapper">
+                    <div class="auth-card">
+                        <!-- Role Switcher -->
+                        <div class="role-switch">
+                            <button class="role-btn active" data-role="user">User</button>
+                            <button class="role-btn" data-role="admin">Admin</button>
+                        </div>
+
+                        <!-- User Login Form -->
+                        <div id="user-login-form" class="auth-form active">
+                            <h3>User Login</h3>
+                            <div class="input-group">
+                                <label for="user-email">Email</label>
+                                <input type="email" id="user-email" placeholder="user@example.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="user-password">Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="user-password" placeholder="••••••••">
+                                    <button class="toggle-password">👁️</button>
+                                </div>
+                            </div>
+                            <div class="form-footer">
+                                <a href="#" class="forgot-password">Forgot Password?</a>
+                            </div>
+                            <button id="user-login-btn" class="primary-btn full-width">Login</button>
+                            <div class="auth-toggle">
+                                <p>Don't have an account? <a href="#" id="show-register">Sign Up</a></p>
+                            </div>
+                        </div>
+
+                        <!-- User Registration Form (Hidden) -->
+                        <div id="user-register-form" class="auth-form" style="display: none;">
+                            <h3>Create Account</h3>
+                            <div class="input-group">
+                                <label for="reg-name">Full Name</label>
+                                <input type="text" id="reg-name" placeholder="John Doe">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-email">Email</label>
+                                <input type="email" id="reg-email" placeholder="user@example.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-password">Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="reg-password" placeholder="••••••••">
+                                    <button class="toggle-password">👁️</button>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-confirm-password">Confirm Password</label>
+                                <input type="password" id="reg-confirm-password" placeholder="••••••••">
+                            </div>
+                            <button id="register-btn" class="primary-btn full-width">Sign Up</button>
+                            <div class="auth-toggle">
+                                <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Admin Login Form (Hidden) -->
+                        <div id="admin-auth-form" class="auth-form" style="display: none;">
+                            <h3>Admin Access</h3>
+                            <div class="admin-warning-banner">
+                                <p>⚠️ Restricted Area</p>
+                            </div>
+                            <div class="input-group">
+                                <label for="admin-username">Username</label>
+                                <input type="text" id="admin-username" placeholder="ADMIN">
+                            </div>
+                            <div class="input-group">
+                                <label for="admin-password">Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="admin-password" placeholder="••••••••">
+                                    <button class="toggle-password">👁️</button>
+                                </div>
+                            </div>
+                            <button id="admin-login-btn" class="primary-btn full-width admin-theme-btn">Login to Admin
+                                Panel</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Panel (separate section that will be shown after login) -->
+            <section id="admin-panel" class="module-section" style="display: none;">
+                <div class="module-header">
+                    <h2>Admin Dashboard</h2>
+                    <p>Educational dashboard (demo data)</p>
+                </div>
+                <div class="module-content">
+                    <div class="dashboard">
+                        <div class="dashboard-header">
+                            <h3>Admin Dashboard</h3>
+                            <button id="logout-btn" class="secondary-btn">Logout</button>
+                        </div>
+
+                        <div class="dashboard-content">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <h4>Total Users</h4>
+                                    <p id="total-users">0</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Module Completion Rate</h4>
+                                    <p id="completion-rate">0%</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Avg Awareness Score</h4>
+                                    <p id="avg-awareness">0</p>
+                                </div>
+                            </div>
+
+                            <div class="admin-controls">
+                                <div class="control-group">
+                                    <h4>Content Management</h4>
+                                    <div class="control-buttons">
+                                        <button class="control-btn" id="enable-modules">Enable Modules</button>
+                                        <button class="control-btn" id="edit-content">Edit Content</button>
+                                        <button class="control-btn" id="reset-demo">Reset Demo Data</button>
+                                    </div>
+                                </div>
+
+                                <div class="control-group">
+                                    <h4>Simulation Controls</h4>
+                                    <div class="simulation-options">
+                                        <label>
+                                            <input type="radio" name="difficulty" value="basic" checked> Basic
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="difficulty" value="advanced"> Advanced
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" id="animation-toggle" checked> Animation Intensity
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="heatmap-section">
+                                <h4>User Activity Heatmap</h4>
+                                <div class="heatmap-placeholder">
+                                    <p>Demo Activity Visualization</p>
+                                    <div class="heatmap-grid" id="admin-heatmap">
+                                        <!-- Dynamic heatmap will be generated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© Shiven Rojasara Cyber Security Student | CyberSpark - Educational Cybersecurity Platform | For Research
+                and Education Only</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
